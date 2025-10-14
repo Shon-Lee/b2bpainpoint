@@ -61,7 +61,7 @@ const HeroSection = () => {
           <div className="relative rounded-xl overflow-hidden shadow-2xl">
             {/* your PNG goes here */}
             <img
-              src="/placeholder_lol.webp"
+              src="/hero.webp"
               alt="Platform preview screenshot"
               className="w-full h-full object-cover"
             />

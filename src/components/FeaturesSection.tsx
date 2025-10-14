@@ -13,16 +13,15 @@ const features: Feature[] = [
     description:
       "A living library of real pains people deal with every day — so you’re not guessing or chasing made-up ‘growth hacks’.",
     type: "image",
-    src: "https://dummyimage.com/1080x1080/e8e7d5/c1bebc.png&text=Real+Problems",
+    src: "/problem.webp",
   },
   {
     title: "Launch plans that aren’t fluff",
     subtitle: "Step into your niche with confidence",
     description:
       "Straight-up entry strategies and requirements for your first market. No theory — just what to ship and how to price it.",
-    type: "video",
-    src: "https://www.w3schools.com/html/movie.mp4",
-    poster: "https://dummyimage.com/1080x1080/eee/aaa.png&text=Market+Entry",
+    type: "image",
+    src: "/market-entry.webp",
   },
   {
     title: "Founder cheat-notes",
@@ -30,7 +29,7 @@ const features: Feature[] = [
     description:
       "Concise recommendations on model, positioning, partnerships and non-negotiables — the stuff you wish someone told you earlier.",
     type: "image",
-    src: "https://dummyimage.com/1080x1080/e8e7d5/c1bebc.png&text=Founder+Notes",
+    src: "/notes.webp",
   },
   {
     title: "B2B shortcuts",
@@ -38,7 +37,7 @@ const features: Feature[] = [
     description:
       "Pre-made templates for things like SSO/MFA and warranty packets so you can breeze through security reviews instead of drowning in them.",
     type: "image",
-    src: "https://dummyimage.com/1080x1080/e8e7d5/c1bebc.png&text=Compliance",
+    src: "/entry.webp",
   },
   {
     title: "Instant marketing ammo",
@@ -46,16 +45,15 @@ const features: Feature[] = [
     description:
       "One-pagers on roles, workflows and motivations to drop straight into your decks, emails and landing pages.",
     type: "image",
-    src: "https://dummyimage.com/1080x1080/e8e7d5/c1bebc.png&text=Marketing+Kit",
+    src: "/mar.webp",
   },
   {
     title: "A community that actually builds",
     subtitle: "No hustle-bro noise",
     description:
       "A private network of real builders to reality-check ideas, swap feedback and share progress without the BS.",
-    type: "video",
-    src: "https://www.w3schools.com/html/mov_bbb.mp4",
-    poster: "https://dummyimage.com/1080x1080/eee/aaa.png&text=Community",
+    type: "image",
+    src: "/commun.webp",
   },
   {
     title: "Lifetime updates included",
@@ -63,7 +61,7 @@ const features: Feature[] = [
     description:
       "As new insights, playbooks and templates drop, you get them automatically — no upsell, no nickel-and-diming.",
     type: "image",
-    src: "https://dummyimage.com/1080x1080/e8e7d5/c1bebc.png&text=Updates",
+    src: "/update.webp",
   },
 ];
 
