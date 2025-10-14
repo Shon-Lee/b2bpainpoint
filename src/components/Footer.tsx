@@ -97,8 +97,16 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-semibold text-white mb-4">Legal</h3>
             <ul className="space-y-3 text-gray-400">
-              <li><a href="#!" className="hover:text-[#3FA037]">Privacy Policy</a></li>
-              <li><a href="#!" className="hover:text-[#3FA037]">Terms &amp; Conditions</a></li>
+              <li>
+                <a href="/privacy-policy" className="hover:text-[#3FA037]">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a href="/terms-of-service" className="hover:text-[#3FA037]">
+                  Terms &amp; Conditions
+                </a>
+              </li>
               <li><a href="#!" className="hover:text-[#3FA037]">Cookie Policy</a></li>
               <li><a href="#!" className="hover:text-[#3FA037]">No-Refund Policy</a></li>
             </ul>

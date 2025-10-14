@@ -53,6 +53,10 @@ const Index = () => {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={ogImage} />
+        <meta
+          name="google-site-verification"
+          content="oAOH3ALNn0ALG6uYTe3YD8t6Mv7YTLr9eFBk2n5FRyk"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
