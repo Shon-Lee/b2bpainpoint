@@ -1,9 +1,10 @@
 // filepath: src/pages/login.tsx
 import { signIn, useSession } from "next-auth/react";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
+import Navbar from "@/components/Navbar";
 
 /**
  * Sanitize callbackUrl:
@@ -170,15 +171,20 @@ export default function LoginPage() {
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#E8E7D5]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#4DB33D]" />
+      <div className="min-h-screen bg-[#E8E7D5]">
+        <Navbar />
+        <main className="flex items-center justify-center px-4 py-24">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#4DB33D]" />
+        </main>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#E8E7D5] p-4">
-      <div className="bg-white rounded-xl shadow-lg max-w-md w-full overflow-hidden">
+    <div className="min-h-screen bg-[#E8E7D5]">
+      <Navbar />
+      <main className="flex items-center justify-center px-4 py-12">
+        <div className="bg-white rounded-xl shadow-lg max-w-md w-full overflow-hidden">
         {/* Tabs */}
         <div className="flex text-center">
           <button
@@ -403,7 +409,7 @@ export default function LoginPage() {
             </span>
           </button>
         </div>
-      </div>
+      </main>
     </div>
   );
 }
