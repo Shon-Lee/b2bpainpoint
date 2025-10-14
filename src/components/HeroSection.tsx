@@ -44,7 +44,7 @@ const HeroSection = () => {
               onClick={() => scrollToSection("book-demo")}
               className="bg-[#007C3D] hover:bg-[#3FA037] text-white font-medium px-6 py-3 rounded-md shadow-md shadow-[#007C3D]/30"
             >
-              Book a Demo
+              YOU SHOULD SEE MY DEMO, NOW!
             </Button>
             <Button
               variant="outline"
