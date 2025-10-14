@@ -21,7 +21,7 @@ const features: Feature[] = [
     description:
       "Straight-up entry strategies and requirements for your first market. No theory — just what to ship and how to price it.",
     type: "image",
-    src: "/market-entry.webp",
+    src: "/entry.webp",
   },
   {
     title: "Founder cheat-notes",
