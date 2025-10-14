@@ -57,13 +57,17 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
           script: |
+            REGISTRY=${{ env.REGISTRY }}
+            IMAGE_NAME=${{ env.IMAGE_NAME }}
             SHA=${{ github.sha }}
-            docker pull $REGISTRY/$IMAGE_NAME:${SHA}
+
+            echo "Deploying $REGISTRY/$IMAGE_NAME:$SHA ..."
+            docker pull $REGISTRY/$IMAGE_NAME:$SHA
             docker stop b2bpainpoint 2>/dev/null || true
             docker rm b2bpainpoint 2>/dev/null || true
             docker run -d \
               --name b2bpainpoint \
-              --restart=on-failure:5 \
+              --restart=on-failure \
               --pull always \
               -p 3000:3000 \
-              $REGISTRY/$IMAGE_NAME:${SHA}
+              $REGISTRY/$IMAGE_NAME:$SHA
