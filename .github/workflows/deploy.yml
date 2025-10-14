@@ -59,8 +59,8 @@ jobs:
           script: |
             SHA=${{ github.sha }}
             docker pull $REGISTRY/$IMAGE_NAME:${SHA}
-            docker stop b2bpainpoint || true
-            docker rm b2bpainpoint || true
+            docker stop b2bpainpoint 2>/dev/null || true
+            docker rm b2bpainpoint 2>/dev/null || true
             docker run -d \
               --name b2bpainpoint \
               --restart=on-failure:5 \
