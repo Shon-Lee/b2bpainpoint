@@ -184,7 +184,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#E8E7D5]">
       <Navbar />
       <main className="flex items-center justify-center px-4 py-12">
-        <div className="bg-white rounded-xl shadow-lg max-w-md w-full overflow-hidden">
+        <div className="bg-white rounded-xl shadow-lg max-w-md w-full overflow-hidden" />
         {/* Tabs */}
         <div className="flex text-center">
           <button

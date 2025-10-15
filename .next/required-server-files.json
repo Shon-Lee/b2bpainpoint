@@ -98,7 +98,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/home/datlv/Downloads/saasland",
+    "outputFileTracingRoot": "/home/datlv/Videos/saasland",
     "experimental": {
       "useSkewCookie": false,
       "cacheLife": {
@@ -287,10 +287,10 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.js",
     "turbopack": {
-      "root": "/home/datlv/Downloads/saasland"
+      "root": "/home/datlv/Videos/saasland"
     }
   },
-  "appDir": "/home/datlv/Downloads/saasland",
+  "appDir": "/home/datlv/Videos/saasland",
   "relativeAppDir": "",
   "files": [
     ".next/routes-manifest.json",
