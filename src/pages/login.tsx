@@ -182,27 +182,27 @@ export default function LoginPage() {
             <div>
               <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#3FA037]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                Build products with certainty
+                Customer painpoint intelligence
               </span>
               <h1 className="mt-4 text-4xl font-semibold leading-tight text-[#2F2E33]">
                 No more guessing what your users need.
               </h1>
               <p className="mt-4 max-w-md text-base text-[#55525b]">
-                Get instant access to validated customer problems, clear market-entry playbooks, and a private community of real founders so you can make confident product decisions and win your niche faster.
+                Tap into a living database of validated pain points, hidden customer needs, and in-market signals so you can ship solutions with confidence.
               </p>
             </div>
             <ul className="mt-10 space-y-4 text-sm text-[#3F3E42]">
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                <span>Validate ideas quickly with interviews and insights from ready-to-talk customers.</span>
+                <span>Search thousands of vetted pain points segmented by industry, job-to-be-done, and urgency.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                <span>Ship faster with step-by-step market-entry playbooks tailored to your niche.</span>
+                <span>Unlock context packs with triggers, buyer quotes, and solution gaps pulled from real conversations.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                <span>Grow alongside an invite-only founder community sharing what works right now.</span>
+                <span>Stay ahead with drops on emerging needs and collaborate privately with builders who ship fast.</span>
               </li>
             </ul>
           </section>
