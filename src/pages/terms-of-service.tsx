@@ -31,9 +31,9 @@ const TermsOfServicePage = () => {
 
         <article className="max-w-4xl mx-auto px-4 py-12 space-y-10">
           <p>
-            These Terms of Service (“Terms”) govern your access to and use of
+            These Terms of Service ("Terms") govern your access to and use of
             the {siteName} website, dashboards, and related services
-            (collectively, the “Services”). By creating an account, subscribing,
+            (collectively, the "Services"). By creating an account, subscribing,
             or using our Services, you agree to be bound by these Terms.
           </p>
 
@@ -92,7 +92,7 @@ const TermsOfServicePage = () => {
               5. Disclaimer & Limitation of Liability
             </h2>
             <p className="mt-4">
-              The Services are provided “as is” without warranties of any kind.
+              The Services are provided "as is" without warranties of any kind.
               To the fullest extent permitted by law, {siteName} and its
               affiliates shall not be liable for any indirect, incidental,
               special, consequential, or punitive damages, or any loss of
@@ -172,4 +172,3 @@ const TermsOfServicePage = () => {
 };
 
 export default TermsOfServicePage;
-

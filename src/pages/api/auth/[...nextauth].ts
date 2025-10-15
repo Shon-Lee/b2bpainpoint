@@ -76,22 +76,9 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async signIn({ user, account }) {
-      // Gate OAuth sign-in to existing users ONLY
+    async signIn({ account }) {
       if (account?.provider === "google" || account?.provider === "email") {
-        try {
-          const client = await clientPromise;
-          const db = client.db("saasland");
-          const dbUser = await db.collection("users").findOne({ email: user.email });
-          if (!dbUser) {
-            console.log("Sign-in blocked: user not found:", user.email);
-            return false; // block unknown OAuth users
-          }
-          return true;
-        } catch (error) {
-          console.error("Error checking user during sign-in:", error);
-          return false;
-        }
+        return true;
       }
       return true;
     },
@@ -105,15 +92,22 @@ export const authOptions: NextAuthOptions = {
             const db = client.db("saasland");
             const dbUser = await db.collection("users").findOne({ email: user.email });
             if (dbUser) {
+              const role = dbUser.role || "user";
               await db.collection("users").updateOne(
                 { _id: dbUser._id },
-                { $set: { lastLogin: new Date() } }
+                {
+                  $set: {
+                    lastLogin: new Date(),
+                    role,
+                    updatedAt: new Date(),
+                  },
+                }
               );
               token.id = dbUser._id.toString();
-              token.role = dbUser.role || "user";
+              token.role = role;
             } else {
-              // signIn already blocks; don't return null here
-              token.blocked = true;
+              token.id = (user as any).id ?? token.id;
+              token.role = (user as any).role ?? "user";
             }
           } catch (e) {
             console.error("Error syncing OAuth user with database:", e);
