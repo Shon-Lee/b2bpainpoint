@@ -202,7 +202,7 @@ export default function LoginPage() {
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                <span>Stay ahead with drops on emerging needs and collaborate privately with builders who ship fast.</span>
+                <span>Grow alongside an invite-only founder community sharing what works right now.</span>
               </li>
             </ul>
           </section>
