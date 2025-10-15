@@ -182,27 +182,27 @@ export default function LoginPage() {
             <div>
               <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#3FA037]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                Smarter procurement
+                Build products with certainty
               </span>
               <h1 className="mt-4 text-4xl font-semibold leading-tight text-[#2F2E33]">
-                Spend less time chasing suppliers, more time growing.
+                No more guessing what your users need.
               </h1>
               <p className="mt-4 max-w-md text-base text-[#55525b]">
-                b2bPainPoint keeps vendor requests, pricing discussions, and stakeholder approvals in a single, auditable workspace.
+                Get instant access to validated customer problems, clear market-entry playbooks, and a private community of real founders so you can make confident product decisions and win your niche faster.
               </p>
             </div>
             <ul className="mt-10 space-y-4 text-sm text-[#3F3E42]">
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                <span>Track RFQs and supplier responses with real-time status updates.</span>
+                <span>Validate ideas quickly with interviews and insights from ready-to-talk customers.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                <span>Loop in finance and legal with automatic notifications and approvals.</span>
+                <span>Ship faster with step-by-step market-entry playbooks tailored to your niche.</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="mt-1.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#4DB33D]" aria-hidden="true" />
-                <span>Unlock spend analytics to negotiate better contracts every quarter.</span>
+                <span>Grow alongside an invite-only founder community sharing what works right now.</span>
               </li>
             </ul>
           </section>
