@@ -6,9 +6,84 @@ import EmailProvider from "next-auth/providers/email";
 import { compare } from "bcryptjs";
 import { MongoDBAdapter } from "@next-auth/mongodb-adapter";
 import { clientPromise } from "@/lib/mongodb";
+import type { LoggerInstance } from "next-auth/utils/logger";
+
+const SENSITIVE_KEYS = new Set([
+  "access_token",
+  "refresh_token",
+  "id_token",
+  "token",
+  "accessToken",
+  "refreshToken",
+]);
+
+function redact(value: unknown): unknown {
+  if (value === null || value === undefined) return value;
+  if (Array.isArray(value)) return value.map((entry) => redact(entry));
+  if (typeof value === "object") {
+    const result: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
+      if (SENSITIVE_KEYS.has(key)) {
+        result[key] = "***redacted***";
+        continue;
+      }
+      result[key] = typeof val === "object" ? redact(val) : val;
+    }
+    return result;
+  }
+  return value;
+}
+
+function toPlainError(error: unknown) {
+  if (error instanceof Error) {
+    return {
+      name: error.name,
+      message: error.message,
+      stack: error.stack,
+    };
+  }
+  return error;
+}
+
+async function recordAuthEvent(event: string, payload: Record<string, unknown>) {
+  try {
+    const client = await clientPromise;
+    await client.db("saasland").collection("authLogs").insertOne({
+      event,
+      payload,
+      createdAt: new Date(),
+    });
+  } catch (loggingError) {
+    console.error("Failed to record auth event", loggingError);
+  }
+}
+
+const logger: LoggerInstance = {
+  error(code, metadata) {
+    console.error(code, metadata);
+    void recordAuthEvent("logger.error", {
+      code,
+      metadata: redact(metadata),
+    });
+  },
+  warn(code) {
+    console.warn(code);
+    if (process.env.NODE_ENV === "development") {
+      void recordAuthEvent("logger.warn", {
+        code,
+      });
+    }
+  },
+  debug(code, metadata) {
+    if (process.env.NODE_ENV === "development") {
+      console.debug(code, metadata);
+    }
+  },
+};
 
 export const authOptions: NextAuthOptions = {
   adapter: MongoDBAdapter(clientPromise),
+  logger,
   session: {
     strategy: "jwt",
     // Choose a sane window; adjust to taste (e.g., 1h)
@@ -112,14 +187,20 @@ export const authOptions: NextAuthOptions = {
           } catch (e) {
             console.error("Error syncing OAuth user with database:", e);
           }
-        } else {
-          // Credentials flow
-          token.id = (user as any).id;
-          token.role = (user as any).role || "user";
-        }
+      } else {
+        // Credentials flow
+        token.id = (user as any).id;
+        token.role = (user as any).role || "user";
       }
-      return token;
-    },
+    }
+    if (!(token as any).id && (token as any).sub) {
+      (token as any).id = (token as any).sub;
+    }
+    if (!(token as any).role) {
+      (token as any).role = "user";
+    }
+    return token;
+  },
 
     // Single session callback (do NOT duplicate)
     async session({ session, token }) {
@@ -132,6 +213,13 @@ export const authOptions: NextAuthOptions = {
         (session.user as any).role = (token as any).role as string;
       }
       return session;
+    },
+  },
+  events: {
+    async signIn(message) {
+      if (process.env.NODE_ENV === "development") {
+        await recordAuthEvent("events.signIn", redact(message) as Record<string, unknown>);
+      }
     },
   },
   pages: {
