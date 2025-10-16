@@ -6,8 +6,10 @@ import { compare } from "bcryptjs";
 import { MongoDBAdapter } from "@next-auth/mongodb-adapter";
 import { clientPromise } from "@/lib/mongodb";
 
+const dbName = process.env.MONGODB_DB || "saasland";
+
 export const authOptions: NextAuthOptions = {
-  adapter: MongoDBAdapter(clientPromise),
+  adapter: MongoDBAdapter(clientPromise, { databaseName: dbName }),
   session: {
     strategy: "jwt",
     maxAge: 60 * 60,
@@ -58,23 +60,24 @@ export const authOptions: NextAuthOptions = {
 
         try {
           const client = await clientPromise;
-          const db = client.db("saasland");
+          const db = client.db(dbName);
+          const normalizedEmail = credentials.email.trim().toLowerCase();
           const user = await db.collection("users").findOne<{
             _id: any;
             email: string;
             name?: string;
             passwordHash?: string;
+            password?: string;
             role?: string | null;
-          }>({ email: credentials.email });
+          }>({ email: normalizedEmail });
 
           if (!user) return null;
 
-          if (user.passwordHash) {
-            const ok = await compare(credentials.password, user.passwordHash);
-            if (!ok) return null;
-          } else {
-            return null;
-          }
+          const hashedPassword = user.passwordHash ?? user.password;
+          if (!hashedPassword) return null;
+
+          const ok = await compare(credentials.password, hashedPassword);
+          if (!ok) return null;
 
           return {
             id: user._id.toString(),
@@ -102,8 +105,11 @@ export const authOptions: NextAuthOptions = {
         if (account.provider === "google" || account.provider === "email") {
           try {
             const client = await clientPromise;
-            const db = client.db("saasland");
-            const dbUser = await db.collection("users").findOne({ email: user.email });
+            const db = client.db(dbName);
+            const normalizedEmail = user.email?.trim().toLowerCase();
+            const dbUser = normalizedEmail
+              ? await db.collection("users").findOne({ email: normalizedEmail })
+              : null;
             if (dbUser) {
               const role = dbUser.role || "user";
               await db.collection("users").updateOne(
