@@ -15,6 +15,8 @@ const SENSITIVE_KEYS = new Set([
   "token",
   "accessToken",
   "refreshToken",
+  "secret",
+  "sessionToken",
 ]);
 
 function redact(value: unknown): unknown {
@@ -167,9 +169,14 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    async signIn({ account }) {
-      if (account?.provider === "google" || account?.provider === "email") {
-        return true;
+    async signIn({ account, profile, user }) {
+      if (account?.provider === "google") {
+        void recordAuthEvent("callbacks.signIn", {
+          provider: account.provider,
+          providerAccountId: account.providerAccountId,
+          email: user?.email ?? (profile as any)?.email ?? null,
+          isNewUser: (user as any)?.id ? !(user as any)?.emailVerified : null,
+        });
       }
       return true;
     },
@@ -182,6 +189,16 @@ export const authOptions: NextAuthOptions = {
             const client = await clientPromise;
             const db = client.db("saasland");
             const dbUser = await db.collection("users").findOne({ email: user.email });
+            if (account.provider === "google") {
+              void recordAuthEvent("callbacks.jwt.before-sync", {
+                provider: account.provider,
+                providerAccountId: account.providerAccountId,
+                foundDbUser: Boolean(dbUser),
+                userId: (user as any)?.id ?? null,
+                tokenSub: token.sub ?? null,
+                tokenIdBefore: (token as any)?.id ?? null,
+              });
+            }
             if (dbUser) {
               const role = dbUser.role || "user";
               await db.collection("users").updateOne(
@@ -200,23 +217,44 @@ export const authOptions: NextAuthOptions = {
               token.id = (user as any).id ?? token.id;
               token.role = (user as any).role ?? "user";
             }
+            if (account.provider === "google") {
+              void recordAuthEvent("callbacks.jwt.after-sync", {
+                provider: account.provider,
+                providerAccountId: account.providerAccountId,
+                tokenId: (token as any)?.id ?? null,
+                role: (token as any)?.role ?? null,
+              });
+            }
           } catch (e) {
             console.error("Error syncing OAuth user with database:", e);
+            void recordAuthEvent("callbacks.jwt.error", {
+              provider: account.provider,
+              providerAccountId: account.providerAccountId,
+              error: toPlainError(e),
+            });
           }
-      } else {
-        // Credentials flow
-        token.id = (user as any).id;
-        token.role = (user as any).role || "user";
+        } else {
+          // Credentials flow
+          token.id = (user as any).id;
+          token.role = (user as any).role || "user";
+        }
       }
-    }
-    if (!(token as any).id && (token as any).sub) {
-      (token as any).id = (token as any).sub;
-    }
-    if (!(token as any).role) {
-      (token as any).role = "user";
-    }
-    return token;
-  },
+      if (!(token as any).id && (token as any).sub) {
+        (token as any).id = (token as any).sub;
+      }
+      if (!(token as any).role) {
+        (token as any).role = "user";
+      }
+      if ((token as any).id && !(token as any)._sessionLogged) {
+        (token as any)._sessionLogged = true;
+        void recordAuthEvent("callbacks.jwt.persisted", {
+          tokenId: (token as any).id,
+          email: (token as any).email ?? null,
+          role: (token as any).role ?? null,
+        });
+      }
+      return token;
+    },
 
     // Single session callback (do NOT duplicate)
     async session({ session, token }) {
@@ -227,6 +265,11 @@ export const authOptions: NextAuthOptions = {
       if (session.user) {
         (session.user as any).id = (token as any).id as string;
         (session.user as any).role = (token as any).role as string;
+        void recordAuthEvent("callbacks.session", {
+          email: session.user.email ?? null,
+          tokenId: (token as any).id ?? null,
+          role: (token as any).role ?? null,
+        });
       }
       return session;
     },
