@@ -14,6 +14,7 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt",
     maxAge: 60 * 60,
   },
+  allowDangerousEmailAccountLinking: true,
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -56,7 +57,10 @@ export const authOptions: NextAuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) return null;
+        if (!credentials?.email || !credentials?.password) {
+          console.warn("[nextauth][credentials] Missing email or password");
+          return null;
+        }
 
         try {
           const client = await clientPromise;
@@ -71,13 +75,22 @@ export const authOptions: NextAuthOptions = {
             role?: string | null;
           }>({ email: normalizedEmail });
 
-          if (!user) return null;
+          if (!user) {
+            console.warn("[nextauth][credentials] User not found", { normalizedEmail });
+            return null;
+          }
 
           const hashedPassword = user.passwordHash ?? user.password;
-          if (!hashedPassword) return null;
+          if (!hashedPassword) {
+            console.warn("[nextauth][credentials] Missing password hash", { normalizedEmail });
+            return null;
+          }
 
           const ok = await compare(credentials.password, hashedPassword);
-          if (!ok) return null;
+          if (!ok) {
+            console.warn("[nextauth][credentials] Invalid password", { normalizedEmail });
+            return null;
+          }
 
           return {
             id: user._id.toString(),
@@ -86,12 +99,25 @@ export const authOptions: NextAuthOptions = {
             role: user.role ?? "user",
           };
         } catch (error) {
-          console.error("Auth error:", error);
+          console.error("[nextauth][credentials] Auth error", error);
           return null;
         }
       },
     }),
   ],
+  logger: {
+    error(code, metadata) {
+      console.error("[nextauth][logger.error]", code, metadata);
+    },
+    warn(code, metadata) {
+      console.warn("[nextauth][logger.warn]", code, metadata);
+    },
+    debug(code, metadata) {
+      if (process.env.NODE_ENV !== "production") {
+        console.debug("[nextauth][logger.debug]", code, metadata);
+      }
+    },
+  },
   callbacks: {
     async signIn({ account }) {
       if (account?.provider === "google" || account?.provider === "email") {
@@ -125,11 +151,15 @@ export const authOptions: NextAuthOptions = {
               token.id = dbUser._id.toString();
               token.role = role;
             } else {
+              console.warn("[nextauth][jwt] No matching DB user for OAuth account", {
+                normalizedEmail,
+                tokenSub: token.sub,
+              });
               token.id = (user as any).id ?? token.id;
               token.role = (user as any).role ?? "user";
             }
           } catch (e) {
-            console.error("Error syncing OAuth user with database:", e);
+            console.error("[nextauth][jwt] Error syncing OAuth user", e);
           }
         } else {
           token.id = (user as any).id;
@@ -154,6 +184,24 @@ export const authOptions: NextAuthOptions = {
         (session.user as any).role = (token as any).role as string;
       }
       return session;
+    },
+  },
+  events: {
+    async error(message) {
+      console.error("[nextauth][events.error]", message);
+    },
+    async signIn(message) {
+      console.info("[nextauth][events.signIn]", {
+        user: message.user?.email ?? message.user?.id ?? null,
+        account: message.account?.provider ?? null,
+        isNewUser: message.isNewUser ?? null,
+      });
+    },
+    async signOut(message) {
+      console.info("[nextauth][events.signOut]", {
+        tokenId: (message.token as any)?.id ?? null,
+        sessionToken: (message.session as any)?.sessionToken ?? null,
+      });
     },
   },
   pages: {
