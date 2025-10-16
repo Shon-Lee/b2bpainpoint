@@ -29,6 +29,7 @@ function getSafeCallbackUrl(raw: string | string[] | undefined, origin: string):
 
 export default function LoginPage() {
   const { data: session, status } = useSession();
+  console.log("[login] status:", status, "session:", session);
   const router = useRouter();
 
   const [isSignUp, setIsSignUp] = useState(false);
@@ -169,8 +170,20 @@ export default function LoginPage() {
     );
   }
 
-  if (session) {
-    return null;
+  if (status === "authenticated" && session) {
+    return (
+      <div className="min-h-screen bg-[#E8E7D5]">
+        <Navbar />
+        <main className="flex items-center justify-center px-4 py-24">
+          <div className="text-center">
+            <Loader2 className="mx-auto h-12 w-12 animate-spin text-[#4DB33D]" />
+            <p className="mt-4 text-sm text-[#3F3E42]">
+              Finishing sign-in&hellip;
+            </p>
+          </div>
+        </main>
+      </div>
+    );
   }
 
   return (
