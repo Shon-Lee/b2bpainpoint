@@ -47,6 +47,22 @@ function toPlainError(error: unknown) {
   return error;
 }
 
+function serializeMetadata(value: unknown): unknown {
+  if (value === null || value === undefined) return value;
+  if (Array.isArray(value)) return value.map((item) => serializeMetadata(item));
+  if (value instanceof Error) {
+    return toPlainError(value);
+  }
+  if (typeof value === "object") {
+    const serialized: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(value as Record<string, unknown>)) {
+      serialized[key] = serializeMetadata(val);
+    }
+    return serialized;
+  }
+  return value;
+}
+
 async function recordAuthEvent(event: string, payload: Record<string, unknown>) {
   try {
     const client = await clientPromise;
@@ -65,7 +81,7 @@ const logger: LoggerInstance = {
     console.error(code, metadata);
     void recordAuthEvent("logger.error", {
       code,
-      metadata: redact(metadata),
+      metadata: serializeMetadata(redact(metadata)),
     });
   },
   warn(code) {
