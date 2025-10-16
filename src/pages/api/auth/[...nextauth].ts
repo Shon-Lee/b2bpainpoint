@@ -93,8 +93,24 @@ export const authOptions: NextAuthOptions = {
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      // Force account chooser to avoid silent SSO "auto-login"
-      authorization: { params: { prompt: "select_account" } },
+      issuer: "https://accounts.google.com",
+      wellKnown: undefined,
+      authorization: {
+        url: "https://accounts.google.com/o/oauth2/v2/auth",
+        params: {
+          scope: "openid email profile",
+          prompt: "select_account",
+          access_type: "offline",
+          response_type: "code",
+        },
+      },
+      token: {
+        url: "https://oauth2.googleapis.com/token",
+      },
+      userinfo: {
+        url: "https://openidconnect.googleapis.com/v1/userinfo",
+      },
+      jwks_endpoint: "https://www.googleapis.com/oauth2/v3/certs",
     }),
     EmailProvider({
       server: {
