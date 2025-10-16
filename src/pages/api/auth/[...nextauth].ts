@@ -14,7 +14,6 @@ export const authOptions: NextAuthOptions = {
     strategy: "jwt",
     maxAge: 60 * 60,
   },
-  allowDangerousEmailAccountLinking: true,
   providers: [
     GoogleProvider({
       clientId: process.env.GOOGLE_CLIENT_ID!,
@@ -106,13 +105,13 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   logger: {
-    error(code, metadata) {
+    error(code, ...metadata) {
       console.error("[nextauth][logger.error]", code, metadata);
     },
-    warn(code, metadata) {
+    warn(code, ...metadata) {
       console.warn("[nextauth][logger.warn]", code, metadata);
     },
-    debug(code, metadata) {
+    debug(code, ...metadata) {
       if (process.env.NODE_ENV !== "production") {
         console.debug("[nextauth][logger.debug]", code, metadata);
       }
@@ -187,9 +186,6 @@ export const authOptions: NextAuthOptions = {
     },
   },
   events: {
-    async error(message) {
-      console.error("[nextauth][events.error]", message);
-    },
     async signIn(message) {
       console.info("[nextauth][events.signIn]", {
         user: message.user?.email ?? message.user?.id ?? null,
