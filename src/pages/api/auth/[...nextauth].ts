@@ -125,7 +125,10 @@ export const authOptions: NextAuthOptions = {
       return true;
     },
 
-    async jwt({ token, user, account }) {
+    async jwt({ token, user, account, trigger, session }) {
+      if (trigger === "update" && session?.user?.role) {
+        token.role = session.user.role;
+      }
       if (account && user) {
         if (account.provider === "google" || account.provider === "email") {
           try {

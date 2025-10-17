@@ -12,7 +12,7 @@ interface PayPalCheckoutProps {
 
 export default function PayPalCheckout({ plan, price, onSuccess, onCancel }: PayPalCheckoutProps) {
   const router = useRouter();
-  const { update: updateSession } = useSession();
+  const { data: session, update: updateSession } = useSession();
   const [isProcessing, setIsProcessing] = useState(false);
 
   return (
@@ -56,8 +56,13 @@ export default function PayPalCheckout({ plan, price, onSuccess, onCancel }: Pay
               
               if (result.success) {
                 console.log('Role updated successfully');
-                // Update session once and redirect
-                await updateSession();
+                // Update session with fresh role so middleware/navigation reflect premium access
+                await updateSession({
+                  user: {
+                    ...(session?.user ?? {}),
+                    role: result.user?.role ?? plan,
+                  },
+                });
                 router.push('/payment-success');
               } else {
                 throw new Error(result.message || 'Failed to upgrade account');

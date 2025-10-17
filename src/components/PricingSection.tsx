@@ -10,7 +10,7 @@ import { PayPalButtons } from "@paypal/react-paypal-js";
 export default function PricingSection() {
   const router = useRouter();
   const { message } = router.query;
-  const { data: session } = useSession(); // Replace useAuth hook
+  const { data: session, update: updateSession } = useSession(); // Replace useAuth hook
   const { toast } = useToast();
   
   const [paypalLoaded, setPaypalLoaded] = useState(false);
@@ -95,9 +95,17 @@ export default function PricingSection() {
               }),
             });
             
-            if (!response.ok) {
-              throw new Error('Failed to activate subscription');
+            const result = await response.json();
+            if (!response.ok || !result?.success) {
+              throw new Error(result?.message || 'Failed to activate subscription');
             }
+            
+            await updateSession({
+              user: {
+                ...(session?.user ?? {}),
+                role: planId,
+              },
+            });
             
             toast({
               title: "Payment Successful!",
@@ -419,6 +427,12 @@ export default function PricingSection() {
                     const result = await response.json();
                     
                     if (result.success) {
+                      await updateSession({
+                        user: {
+                          ...(session?.user ?? {}),
+                          role: result.user?.role ?? selectedPlan,
+                        },
+                      });
                       // Success! Redirect or show success message
                       router.push('/payment-success');
                     } else {
