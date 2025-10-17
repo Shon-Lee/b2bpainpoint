@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
+import type { Session } from "next-auth";
 import { useSession } from "next-auth/react"; // Replace useAuth import
 import { useToast } from "@/hooks/use-toast";
 import Script from "next/script";
@@ -100,12 +101,14 @@ export default function PricingSection() {
               throw new Error(result?.message || 'Failed to activate subscription');
             }
             
-            await updateSession({
-              user: {
-                ...(session?.user ?? {}),
-                role: planId,
-              },
-            });
+            if (!session || !session.user) {
+              await updateSession();
+            } else {
+              await updateSession({
+                ...session,
+                user: { ...session.user, role: planId },
+              } as Session);
+            }
             
             toast({
               title: "Payment Successful!",
@@ -427,12 +430,15 @@ export default function PricingSection() {
                     const result = await response.json();
                     
                     if (result.success) {
-                      await updateSession({
-                        user: {
-                          ...(session?.user ?? {}),
-                          role: result.user?.role ?? selectedPlan,
-                        },
-                      });
+                      const nextRole = result.user?.role ?? selectedPlan;
+                      if (!session || !session.user) {
+                        await updateSession();
+                      } else {
+                        await updateSession({
+                          ...session,
+                          user: { ...session.user, role: nextRole },
+                        } as Session);
+                      }
                       // Success! Redirect or show success message
                       router.push('/payment-success');
                     } else {
