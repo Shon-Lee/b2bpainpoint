@@ -61,8 +61,7 @@ jobs:
             IMAGE_NAME=${{ env.IMAGE_NAME }}
             SHA=${{ github.sha }}
 
-            echo "Deploying $REGISTRY/$IMAGE_NAME:$SHA ..."
-            docker pull $REGISTRY/$IMAGE_NAME:$SHA
+            echo "Deploying $REGISTRY/$IMAGE_NAME:latest ..."
             docker stop b2bpainpoint 2>/dev/null || true
             docker rm b2bpainpoint 2>/dev/null || true
             docker run -d \
@@ -70,4 +69,5 @@ jobs:
               --restart=on-failure \
               --pull always \
               -p 3000:3000 \
-              $REGISTRY/$IMAGE_NAME:$SHA
+              $REGISTRY/$IMAGE_NAME:latest
+            docker images 'luongvandat89/b2bpainpoint' --filter "dangling=true" -q | xargs -r docker rmi -f
