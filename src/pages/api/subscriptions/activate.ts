@@ -2,7 +2,6 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { getServerSession } from 'next-auth/next';
 import { MongoClient, ObjectId } from 'mongodb';
 import { logger } from '@/lib/logger';
-import { debugLog } from '@/lib/debug-logger';
 import { authOptions } from '../auth/[...nextauth]';
 
 // MongoDB connection
@@ -33,7 +32,6 @@ export default async function handler(
 
   // Only allow POST method
   if (req.method !== 'POST') {
-    await debugLog('subscriptions/activate: invalid method', { method: req.method });
     return res.status(405).json({ message: 'Method not allowed' });
   }
 
@@ -41,27 +39,13 @@ export default async function handler(
     // Use getServerSession instead of getSession
     const session = await getServerSession(req, res, authOptions);
     if (!session || !session.user?.id) {
-      await debugLog('subscriptions/activate: missing session', {});
       return res.status(401).json({ message: 'Not authenticated' });
     }
 
     const { userId, planId, orderId, paymentDetails } = req.body;
-    await debugLog('subscriptions/activate: incoming request', {
-      sessionUserId: session.user.id,
-      sessionEmail: session.user.email,
-      userId,
-      planId,
-      orderId,
-    });
 
     // Validate request body
     if (!userId || !planId || !orderId || !paymentDetails) {
-      await debugLog('subscriptions/activate: missing fields', {
-        hasUserId: Boolean(userId),
-        hasPlanId: Boolean(planId),
-        hasOrderId: Boolean(orderId),
-        hasPaymentDetails: Boolean(paymentDetails),
-      });
       return res.status(400).json({ message: 'Missing required fields' });
     }
 
@@ -71,16 +55,11 @@ export default async function handler(
         sessionUserId: session.user.id,
         requestedUserId: userId,
       });
-      await debugLog('subscriptions/activate: user mismatch', {
-        sessionUserId: session.user.id,
-        requestedUserId: userId,
-      });
       return res.status(403).json({ message: 'Not authorized' });
     }
 
     // Validate plan ID
     if (!['premium1', 'premium2'].includes(planId)) {
-      await debugLog('subscriptions/activate: invalid plan', { planId });
       return res.status(400).json({ message: 'Invalid plan ID' });
     }
 
@@ -112,11 +91,6 @@ export default async function handler(
       { _id: userIdForQuery },
       { $set: { role } }
     );
-    await debugLog('subscriptions/activate: update result', {
-      userIdForQuery,
-      matchedCount: updateResult.matchedCount,
-      modifiedCount: updateResult.modifiedCount,
-    });
 
     logger.info('Subscription activated', {
       userId,
@@ -132,9 +106,6 @@ export default async function handler(
       },
     });
   } catch (error: any) {
-    await debugLog('subscriptions/activate: error', {
-      error: error?.stack ?? error?.message ?? String(error),
-    });
     logger.error('Subscription activation error', { error: error.message });
     return res.status(500).json({ message: 'Failed to activate subscription' });
   }
