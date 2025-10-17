@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import type { Session } from 'next-auth';
 import { useSession } from 'next-auth/react';
 import { PayPalButtons } from '@paypal/react-paypal-js';
 
@@ -59,13 +58,17 @@ export default function PayPalCheckout({ plan, price, onSuccess, onCancel }: Pay
                 console.log('Role updated successfully');
                 // Update session with fresh role so middleware/navigation reflect premium access
                 const nextRole = result.user?.role ?? plan;
-                if (!session || !session.user) {
-                  await updateSession();
-                } else {
-                  await updateSession({
-                    ...session,
-                    user: { ...session.user, role: nextRole },
-                  } as Session);
+                try {
+                  if (session?.user?.id) {
+                    await updateSession({
+                      user: { ...session.user, role: nextRole },
+                    });
+                  } else {
+                    await updateSession();
+                  }
+                  console.log('Session updated with new role', nextRole);
+                } catch (err) {
+                  console.error('Failed to refresh session after upgrade', err);
                 }
                 router.push('/payment-success');
               } else {

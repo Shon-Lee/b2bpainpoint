@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import type { Session } from "next-auth";
 import { useSession } from "next-auth/react"; // Replace useAuth import
 import { useToast } from "@/hooks/use-toast";
 import Script from "next/script";
@@ -101,13 +100,17 @@ export default function PricingSection() {
               throw new Error(result?.message || 'Failed to activate subscription');
             }
             
-            if (!session || !session.user) {
-              await updateSession();
-            } else {
-              await updateSession({
-                ...session,
-                user: { ...session.user, role: planId },
-              } as Session);
+            try {
+              if (session?.user?.id) {
+                await updateSession({
+                  user: { ...session.user, role: planId },
+                });
+              } else {
+                await updateSession();
+              }
+              console.log('Session updated with new role', planId);
+            } catch (err) {
+              console.error('Failed to refresh session after activate', err);
             }
             
             toast({
@@ -431,13 +434,17 @@ export default function PricingSection() {
                     
                     if (result.success) {
                       const nextRole = result.user?.role ?? selectedPlan;
-                      if (!session || !session.user) {
-                        await updateSession();
-                      } else {
-                        await updateSession({
-                          ...session,
-                          user: { ...session.user, role: nextRole },
-                        } as Session);
+                      try {
+                        if (session?.user?.id) {
+                          await updateSession({
+                            user: { ...session.user, role: nextRole },
+                          });
+                        } else {
+                          await updateSession();
+                        }
+                        console.log('Session updated with new role', nextRole);
+                      } catch (err) {
+                        console.error('Failed to refresh session after inline upgrade', err);
                       }
                       // Success! Redirect or show success message
                       router.push('/payment-success');
