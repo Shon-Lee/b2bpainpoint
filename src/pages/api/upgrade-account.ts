@@ -74,16 +74,22 @@ export default async function handler(
       paypalEmail: paypalEmail || session.user.email
     };
 
-    const updatedUser = await User.findOneAndUpdate(
+    const updateResult = await User.updateOne(
       userQuery,
       {
         $set: updateData,
         $push: { paymentHistory: paymentHistoryEntry }
-      },
-      { new: true }
-    ).lean();
+      }
+    );
 
-    if (!updatedUser) {
+    await debugLog('upgrade-account: write result', {
+      userQuery,
+      acknowledged: updateResult.acknowledged,
+      matchedCount: updateResult.matchedCount,
+      modifiedCount: updateResult.modifiedCount,
+    });
+
+    if (!updateResult.matchedCount) {
       await debugLog('upgrade-account: user not found', { userQuery });
       return res.status(404).json({
         success: false,
@@ -91,10 +97,20 @@ export default async function handler(
       });
     }
 
+    const updatedUser = await User.findOne(userQuery).lean();
+
+    if (!updatedUser) {
+      await debugLog('upgrade-account: unable to load user after update', { userQuery });
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to load user after upgrade',
+      });
+    }
+
     await debugLog('upgrade-account: user updated', {
-      email: updatedUser.email,
-      newRole: updatedUser.role,
-      updateStatus: updatedUser.role === plan ? 'success' : 'failed',
+      email: updatedUser?.email,
+      newRole: updatedUser?.role,
+      updateStatus: updatedUser?.role === plan ? 'success' : 'failed',
     });
 
     return res.status(200).json({
