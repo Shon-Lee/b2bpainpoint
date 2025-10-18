@@ -19,7 +19,7 @@ const Index = () => {
   const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.b2bpainpoint.com";
   const title = "b2bPainPoint | Identify and solve real founder pain faster";
   const description =
-    "Discover curated workflows, premium dashboards, and actionable insights designed to help founders move from pain point to progress in days, not months.";
+    "Explore 16,000+ validated B2B startup ideas from 1,100 real job profiles across 22 industries. Stop guessing—build a startup that solves real business pain.";
   const ogImage = `${siteUrl.replace(/\/$/, "")}/og-image.png`;
   const jsonLd = {
     "@context": "https://schema.org",
@@ -40,9 +40,14 @@ const Index = () => {
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="keywords" content="founder pain point, b2b startup, founder workflow, startup dashboard, customer discovery" />
+        <meta name="keywords" content="founder pain point, b2b startup ideas, founder workflow, validated ideas, ready to build, hidden customer need, profession insights, customer discovery" />
         <meta name="robots" content="index,follow" />
         <link rel="canonical" href={siteUrl} />
+        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+        <link rel="manifest" href="/favicon/site.webmanifest" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />

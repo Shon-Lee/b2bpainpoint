@@ -712,7 +712,7 @@ export default function SearchPage() {
 
               {/* Community Access Button */}
               <a
-                href="https://discord.gg/EUh9h77BzU"
+                href="https://discord.gg/S8AYz7Ef5E"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex flex-col items-center justify-center gap-3 p-6 bg-white border border-[#C1BEBC] rounded-lg shadow-sm hover:shadow-md transition-shadow"

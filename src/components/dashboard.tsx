@@ -902,21 +902,21 @@ export default function Dashboard({ slug }: DashboardProps) {
 
       <main className="max-w-7xl mx-auto px-2 sm:px-6 py-4 sm:py-8">
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid grid-cols-2 xs:grid-cols-4 sm:grid-cols-4 lg:grid-cols-8 w-full bg-white border border-[#C1BEBC] rounded-t-xl p-1">
+          <TabsList className="flex flex-wrap gap-4 w-full bg-transparent border-none p-0 mb-8 h-auto items-stretch">
             {[
-              ["overview", "Career"],
-              ["journey", "Journey"],
-              ["business", "Business Models"],
-              ["pricing", "Pricing"],
-              ["nonneg", "Non-Negotiables"],
-              ["research", "Research"],
-              ["ux", "UX/UI"],
-              ["founder", "Founder Insights"],
+              ["overview", "Market Snapshot (Who We're Building For)"],
+              ["journey", "Customer Journey & Pain Points"],
+              ["research", "Validated Problems & Opportunities"],
+              ["business", "Revenue Model Options (How We Make Money)"],
+              ["pricing", "Pricing Strategy (How We'll Charge)"],
+              ["nonneg", "Compliance & Must-Haves (Table Stakes)"],
+              ["ux", "Product Design Insights (UX/UI)"],
+              ["founder", "Execution Plan for Founders (Go-To-Market Playbook)"],
             ].map(([value, label]) => (
               <TabsTrigger
                 key={value}
                 value={value}
-                className="text-xs xs:text-sm font-medium text-[#3F3E42] data-[state=active]:bg-[#4DB33D] data-[state=active]:text-white rounded-lg transition-colors px-2 py-2"
+                className="text-sm font-medium text-[#3F3E42] bg-white border border-[#C1BEBC] rounded-xl transition-all px-4 py-3 text-left whitespace-normal leading-snug shadow-sm hover:border-[#4DB33D]/60 hover:shadow data-[state=active]:bg-[#4DB33D] data-[state=active]:text-white data-[state=active]:border-[#4DB33D] flex flex-1 min-w-[220px] items-start justify-start"
               >
                 {label}
               </TabsTrigger>
@@ -930,8 +930,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section gives you a comprehensive overview of the selected career, including its main responsibilities, daily workflow, context, archetype, and related communities. Use it to quickly understand the role and its unique characteristics.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> Who your user really is—how they spend their day, what slows them down, and what they care about most.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Read this before designing anything—it keeps you grounded in the user's reality.",
+                        "Pick one or two daily tasks that cause the most frustration; those are your first product opportunities.",
+                        "Write a short promise your tool makes to this person (\"We help ___ do ___ faster or easier\").",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1040,8 +1052,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section breaks down the customer journey for this career, highlighting key stages, what users value, barriers, and design implications—helping you design better products and services.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> What happens from the moment someone hears about your product to when they become a loyal fan—and where things break.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Circle the stage where users get stuck most (onboarding, adoption, retention, etc.).",
+                        "Design one small fix for that single stage—not a full product overhaul.",
+                        "Track one simple metric to see if the fix works (fewer cancellations, faster setup, higher retention).",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1092,8 +1116,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section presents suggested business models that fit this career, including when each model works best and its category fit. Use it to explore monetization and value delivery options.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> Different ways to earn money from your product and when each one makes sense.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Match each model to the moment your customer feels value.",
+                        "Use simple cues: saving time every month points to subscription; paying only when they use it fits pay-per-transaction.",
+                        "Pick one primary revenue model and keep a backup you can layer in later.",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1127,8 +1163,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section details pricing strategies relevant to this career, including descriptions, best fit, pros, and cons. Use it to inform your own pricing approach.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> How to set your first price and why people will agree to pay it.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Anchor pricing around the value you create, not your internal costs.",
+                        "Launch with one clear tier or flat monthly price—you can refine later.",
+                        "Ask early users, “Would you still buy if it cost 20% more?”; that’s a quick validation of perceived value.",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1176,8 +1224,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section lists the essential requirements and standards ("table stakes") for this career, along with founder framing to help you understand why each is critical.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> The critical compliance and procurement boxes you must check for hospitals, clinics, or other large buyers.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Confirm legal must-haves early (HIPAA, SOC 2, PCI, etc.).",
+                        "Knock out the quick wins first—encryption, access controls, Business Associate Agreement templates.",
+                        "Treat this list as your buyer-confidence checklist before every demo or security review.",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1205,8 +1265,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section summarizes research findings, unsolved problems, and startup opportunities related to this career, helping you spot gaps and innovation areas.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> Real, validated problems people run into again and again—proof there’s a real pain point.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Spot the problems that appear often and cost teams serious time or money.",
+                        "Check whether your team can solve one faster, better, or cheaper than current options.",
+                        "Turn the standout problem into a quick pilot idea and test it with two or three real users.",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1259,8 +1331,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section provides UX/UI guidance tailored to this career, including key traits, implications, and actionable design advice for building better products.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> How your users think, what slows them down, and what they expect when they log into your product.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Design for speed and clarity—remove redundant clicks and surface the next action.",
+                        "Mirror their language, not internal jargon, in labels and copy.",
+                        "Ship your first version around their most common scenario; save edge cases for later enhancements.",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
@@ -1298,8 +1382,20 @@ export default function Dashboard({ slug }: DashboardProps) {
                 <AccordionTrigger className="text-lg font-semibold">
                   What does this section help you do?
                 </AccordionTrigger>
-                <AccordionContent className="text-base text-neutral-700">
-                  This section shares founder insights, lessons learned, and practical tips specific to this career, helping you avoid common pitfalls and accelerate your progress.
+                <AccordionContent className="space-y-3 text-base text-neutral-700">
+                  <p>
+                    <span className="font-semibold">What this tells you:</span> How to move from idea to pilot to a product that proves real value.
+                  </p>
+                  <div>
+                    <span className="font-semibold">How to use it:</span>
+                    <List
+                      items={[
+                        "Choose one small, real customer to test with first.",
+                        "Measure one outcome that matters deeply to them (fewer denials, faster approvals, higher collections, etc.).",
+                        "After 30–60 days, decide: did life get easier for them? If yes, expand; if not, adjust and retry.",
+                      ]}
+                    />
+                  </div>
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

@@ -263,7 +263,8 @@ export default function LoginPage() {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-lg border border-[#C1BEBC] px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#4DB33D]"
+                      className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
+                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
                       required
                       placeholder="John Doe"
                     />
@@ -278,7 +279,8 @@ export default function LoginPage() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-lg border border-[#C1BEBC] px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#4DB33D]"
+                      className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
+                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
                       required
                       placeholder="you@example.com"
                     />
@@ -294,7 +296,8 @@ export default function LoginPage() {
                         type={showPassword ? "text" : "password"}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full rounded-lg border border-[#C1BEBC] px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#4DB33D]"
+                        className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
+                        style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
                         required
                         placeholder="At least 8 characters"
                       />
@@ -319,7 +322,8 @@ export default function LoginPage() {
                         type={showPassword ? "text" : "password"}
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
-                        className="w-full rounded-lg border border-[#C1BEBC] px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#4DB33D]"
+                        className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
+                        style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
                         required
                         placeholder="Confirm your password"
                       />
@@ -352,7 +356,8 @@ export default function LoginPage() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full rounded-lg border border-[#C1BEBC] px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#4DB33D]"
+                      className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
+                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
                       required
                       placeholder="you@example.com"
                     />
@@ -373,7 +378,8 @@ export default function LoginPage() {
                         type={showPassword ? "text" : "password"}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full rounded-lg border border-[#C1BEBC] px-4 py-3 transition-all focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#4DB33D]"
+                      className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
+                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
                         required
                         placeholder="Enter your password"
                       />
@@ -432,6 +438,14 @@ export default function LoginPage() {
                   {isSignUp ? "Sign up with Google" : "Sign in with Google"}
                 </span>
               </button>
+              <a
+                href="https://giphy.com/gifs/GbPru204dTDfG"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 flex w-full items-center justify-center gap-3 rounded-lg border border-[#4DB33D] px-4 py-3 text-[#4DB33D] transition-colors hover:bg-[#E8E7D5]"
+              >
+                <span className="font-semibold">Sign up with Onlyfan</span>
+              </a>
             </div>
           </div>
         </div>

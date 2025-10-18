@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
 const HeroSection = () => {
@@ -41,10 +42,10 @@ const HeroSection = () => {
           </p>
           <div className="mt-8 flex gap-4">
             <Button
-              onClick={() => scrollToSection("book-demo")}
+              asChild
               className="bg-[#007C3D] hover:bg-[#3FA037] text-white font-medium px-6 py-3 rounded-md shadow-md shadow-[#007C3D]/30"
             >
-              YOU SHOULD SEE MY DEMO, NOW!
+              <Link href="/dashboard">YOU SHOULD SEE MY DEMO, NOW!</Link>
             </Button>
             <Button
               variant="outline"
