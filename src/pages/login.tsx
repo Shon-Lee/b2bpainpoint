@@ -130,6 +130,11 @@ export default function LoginPage() {
     }
   };
 
+  const getInputTextStyle = (value: string) => ({
+    color: value ? "#000000" : "#3F3E42",
+    WebkitTextFillColor: value ? "#000000" : "#3F3E42",
+  });
+
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) {
@@ -264,7 +269,7 @@ export default function LoginPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
-                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
+                      style={getInputTextStyle(name)}
                       required
                       placeholder="John Doe"
                     />
@@ -280,7 +285,7 @@ export default function LoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
-                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
+                      style={getInputTextStyle(email)}
                       required
                       placeholder="you@example.com"
                     />
@@ -297,7 +302,7 @@ export default function LoginPage() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
-                        style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
+                        style={getInputTextStyle(password)}
                         required
                         placeholder="At least 8 characters"
                       />
@@ -323,7 +328,7 @@ export default function LoginPage() {
                         value={confirmPassword}
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
-                        style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
+                        style={getInputTextStyle(confirmPassword)}
                         required
                         placeholder="Confirm your password"
                       />
@@ -357,7 +362,7 @@ export default function LoginPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
-                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
+                      style={getInputTextStyle(email)}
                       required
                       placeholder="you@example.com"
                     />
@@ -378,8 +383,8 @@ export default function LoginPage() {
                         type={showPassword ? "text" : "password"}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                      className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
-                      style={{ color: "#000000", WebkitTextFillColor: "#000000" }}
+                        className="w-full rounded-lg border border-[#C1BEBC] bg-white px-4 py-3 font-medium text-black placeholder:text-[#6F6D72] transition-all focus:border-[#4DB33D] focus:bg-white focus:text-black focus:outline-none focus:ring-2 focus:ring-[#BCE7C2]"
+                        style={getInputTextStyle(password)}
                         required
                         placeholder="Enter your password"
                       />
