@@ -1,8 +1,28 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getServerSession } from 'next-auth/next';
-import { ObjectId } from 'mongodb';
+import { ObjectId, type Filter } from 'mongodb';
 import { authOptions } from './auth/[...nextauth]';
 import { clientPromise } from '@/lib/mongodb';
+
+type PlanTier = 'premium1' | 'premium2';
+
+type PaymentHistoryEntry = {
+  orderId: string;
+  plan: PlanTier;
+  planType: string;
+  amount: number;
+  date: Date;
+  paypalEmail?: string;
+};
+
+type DbUser = {
+  _id: ObjectId;
+  email?: string;
+  role?: string;
+  premiumSince?: Date;
+  planType?: string;
+  paymentHistory?: PaymentHistoryEntry[];
+};
 
 export default async function handler(
   req: NextApiRequest,
@@ -25,7 +45,7 @@ export default async function handler(
 
     const sessionUserId = session.user.id;
     const normalizedEmail = session.user.email?.toLowerCase();
-    let userQuery: Record<string, any> | null = null;
+    let userQuery: Filter<DbUser> | null = null;
 
     if (sessionUserId && ObjectId.isValid(sessionUserId)) {
       userQuery = { _id: new ObjectId(sessionUserId) };
@@ -39,24 +59,24 @@ export default async function handler(
       return res.status(400).json({ success: false, message: 'Unable to determine user identity for upgrade' });
     }
 
-    const updateData = {
+    const updateData: Partial<DbUser> = {
       role: plan,
       premiumSince: new Date(),
       planType: 'lifetime'
     };
 
-    const paymentHistoryEntry = {
-      orderId: orderId || 'direct-upgrade',
+    const paymentHistoryEntry: PaymentHistoryEntry = {
+      orderId: (orderId as string) || 'direct-upgrade',
       plan,
       planType: 'lifetime',
       amount: plan === 'premium1' ? 69 : 99,
       date: new Date(),
-      paypalEmail: paypalEmail || session.user.email
+      paypalEmail: (paypalEmail as string) || session.user.email || undefined
     };
 
     const client = await clientPromise;
     const dbName = process.env.MONGODB_DB || 'saasland';
-    const usersCollection = client.db(dbName).collection('users');
+    const usersCollection = client.db(dbName).collection<DbUser>('users');
 
     const updateResult = await usersCollection.findOneAndUpdate(
       userQuery,
