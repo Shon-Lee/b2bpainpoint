@@ -4,6 +4,7 @@ import Credentials from "next-auth/providers/credentials";
 import EmailProvider from "next-auth/providers/email";
 import { compare } from "bcryptjs";
 import { MongoDBAdapter } from "@next-auth/mongodb-adapter";
+import { ObjectId } from "mongodb";
 import { clientPromise } from "@/lib/mongodb";
 
 const dbName = process.env.MONGODB_DB || "saasland";
@@ -181,10 +182,61 @@ export const authOptions: NextAuthOptions = {
       if (!token || !(token as any).id) {
         return null;
       }
+
+      const tokenId = (token as any).id as string | undefined;
+      const tokenRole = (token as any).role as string | undefined;
+      let roleFromDb: string | undefined;
+
+      try {
+        const client = await clientPromise;
+        const db = client.db(dbName);
+
+        if (tokenId && ObjectId.isValid(tokenId)) {
+          const dbUser = await db
+            .collection("users")
+            .findOne<{ role?: string; email?: string }>(
+              { _id: new ObjectId(tokenId) },
+              { projection: { role: 1, email: 1 } }
+            );
+
+          roleFromDb = typeof dbUser?.role === "string" ? dbUser.role : undefined;
+
+          if (session.user && !session.user.email && dbUser?.email) {
+            session.user.email = dbUser.email;
+          }
+        } else if (session.user?.email) {
+          const normalizedEmail = session.user.email.trim().toLowerCase();
+          const dbUser = await db
+            .collection("users")
+            .findOne<{ role?: string; _id?: ObjectId }>(
+              { email: normalizedEmail },
+              { projection: { role: 1, _id: 1 } }
+            );
+
+          roleFromDb = typeof dbUser?.role === "string" ? dbUser.role : undefined;
+          if (dbUser?._id) {
+            (token as any).id = dbUser._id.toString();
+          }
+        }
+      } catch (error) {
+        console.error("[nextauth][session] Failed to refresh role from DB", error);
+      }
+
+      const allowedRoles = new Set(["free", "premium1", "premium2", "admin"]);
+      const effectiveRole =
+        roleFromDb && allowedRoles.has(roleFromDb)
+          ? roleFromDb
+          : allowedRoles.has(tokenRole || "")
+          ? (tokenRole as string)
+          : "user";
+
       if (session.user) {
         (session.user as any).id = (token as any).id as string;
-        (session.user as any).role = (token as any).role as string;
+        (session.user as any).role = effectiveRole;
       }
+
+      (token as any).role = effectiveRole;
+
       return session;
     },
   },

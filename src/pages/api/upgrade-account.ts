@@ -1,9 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getServerSession } from 'next-auth/next';
-import mongoose from 'mongoose';
+import { ObjectId } from 'mongodb';
 import { authOptions } from './auth/[...nextauth]';
-import connectDB from '@/lib/mongodb';
-import User from '@/models/user';
+import { clientPromise } from '@/lib/mongodb';
 
 export default async function handler(
   req: NextApiRequest,
@@ -24,15 +23,15 @@ export default async function handler(
       return res.status(400).json({ success: false, message: 'Invalid plan selection' });
     }
 
-    await connectDB();
-
     const sessionUserId = session.user.id;
     const normalizedEmail = session.user.email?.toLowerCase();
     let userQuery: Record<string, any> | null = null;
 
-    if (sessionUserId && mongoose.Types.ObjectId.isValid(sessionUserId)) {
-      userQuery = { _id: new mongoose.Types.ObjectId(sessionUserId) };
-    } else if (normalizedEmail) {
+    if (sessionUserId && ObjectId.isValid(sessionUserId)) {
+      userQuery = { _id: new ObjectId(sessionUserId) };
+    }
+
+    if (!userQuery && normalizedEmail) {
       userQuery = { email: normalizedEmail };
     }
 
@@ -55,14 +54,20 @@ export default async function handler(
       paypalEmail: paypalEmail || session.user.email
     };
 
-    const updatedUser = await User.findOneAndUpdate(
+    const client = await clientPromise;
+    const dbName = process.env.MONGODB_DB || 'saasland';
+    const usersCollection = client.db(dbName).collection('users');
+
+    const updateResult = await usersCollection.findOneAndUpdate(
       userQuery,
       {
         $set: updateData,
-        $push: { paymentHistory: paymentHistoryEntry }
+        $push: { paymentHistory: paymentHistoryEntry },
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
+
+    const updatedUser = updateResult?.value;
 
     if (!updatedUser) {
       return res.status(404).json({
