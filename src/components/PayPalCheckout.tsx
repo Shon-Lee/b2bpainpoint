@@ -22,9 +22,15 @@ export default function PayPalCheckout({ plan, price, onSuccess, onCancel }: Pay
           style={{ layout: "vertical" }}
           createOrder={(data, actions) => {
             console.log('Creating PayPal order...');
+            const customIdPayload = JSON.stringify({
+              userId: session?.user?.id ?? null,
+              planId: plan,
+            });
             return actions.order.create({
               intent: "CAPTURE",
               purchase_units: [{
+                reference_id: plan,
+                custom_id: customIdPayload,
                 description: `SaasLand ${plan === 'premium1' ? 'Basic' : 'Pro'} Plan`,
                 amount: {
                   value: price,

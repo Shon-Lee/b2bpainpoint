@@ -66,9 +66,16 @@ export default function PricingSection() {
       // @ts-ignore - PayPal object is loaded via script
       window.paypal.Buttons({
         createOrder: (data: any, actions: any) => {
+          const customIdPayload = JSON.stringify({
+            userId: session?.user?.id ?? null,
+            planId,
+          });
+
           return actions.order.create({
             purchase_units: [
               {
+                reference_id: planId,
+                custom_id: customIdPayload,
                 description: `${selectedPlan.name} - Lifetime Access`,
                 amount: {
                   currency_code: 'USD',
@@ -396,11 +403,17 @@ export default function PricingSection() {
                 createOrder={(data, actions) => {
                   // Get the amount based on the plan
                   const amount = selectedPlan === 'premium1' ? '69.99' : '99.99';
+                  const customIdPayload = JSON.stringify({
+                    userId: session?.user?.id ?? null,
+                    planId: selectedPlan || undefined,
+                  });
 
                   return actions.order.create({
                     intent: "CAPTURE", // Add this line to fix the TypeScript error
                     purchase_units: [
                       {
+                        reference_id: selectedPlan || undefined,
+                        custom_id: customIdPayload,
                         description: `SaasLand ${selectedPlan === 'premium1' ? 'Basic Premium' : 'Premium Plus'} Plan`,
                         amount: {
                           value: amount,
