@@ -63,7 +63,10 @@ export default function PayPalCheckout({ plan, price, onSuccess, onCancel }: Pay
               if (result.success) {
                 console.log('Role updated successfully');
                 // Update session with fresh role so middleware/navigation reflect premium access
-                const nextRole = result.user?.role ?? plan;
+                const resultRole = typeof result.user?.role === 'string' ? result.user.role : null;
+                const nextRole = resultRole && ['premium1', 'premium2'].includes(resultRole)
+                  ? resultRole
+                  : plan;
                 try {
                   if (session?.user?.id) {
                     await updateSession({

@@ -446,7 +446,11 @@ export default function PricingSection() {
                     const result = await response.json();
                     
                     if (result.success) {
-                      const nextRole = result.user?.role ?? selectedPlan;
+                      const resultRole = typeof result.user?.role === 'string' ? result.user.role : null;
+                      const nextRole =
+                        resultRole && ['premium1', 'premium2'].includes(resultRole)
+                          ? resultRole
+                          : selectedPlan;
                       try {
                         if (session?.user?.id) {
                           await updateSession({

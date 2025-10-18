@@ -55,36 +55,33 @@ export default async function handler(
       paypalEmail: paypalEmail || session.user.email
     };
 
-    const updateResult = await User.updateOne(
+    const updatedUser = await User.findOneAndUpdate(
       userQuery,
       {
         $set: updateData,
         $push: { paymentHistory: paymentHistoryEntry }
-      }
+      },
+      { new: true }
     );
 
-    if (!updateResult.matchedCount) {
+    if (!updatedUser) {
       return res.status(404).json({
         success: false,
         message: 'User not found while upgrading account',
       });
     }
 
-    const updatedUser = await User.findOne(userQuery).lean();
-
-    if (!updatedUser) {
-      return res.status(500).json({
-        success: false,
-        message: 'Failed to load user after upgrade',
-      });
-    }
+    const normalizedRole =
+      updatedUser.role && ['premium1', 'premium2'].includes(updatedUser.role)
+        ? updatedUser.role
+        : plan;
 
     return res.status(200).json({
       success: true,
       message: 'Account upgraded successfully',
       user: {
         email: updatedUser.email,
-        role: updatedUser.role
+        role: normalizedRole
       }
     });
   } catch (error) {

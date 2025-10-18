@@ -175,6 +175,13 @@ async function upgradeUserRole({
 }
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      success: true,
+      message: 'PayPal webhook endpoint is ready to receive POST events.',
+    });
+  }
+
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, message: 'Method not allowed' });
   }
