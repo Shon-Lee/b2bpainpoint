@@ -142,6 +142,34 @@ const Footer: React.FC = () => {
                 className="h-[54px] w-[200px] max-w-full"
               />
             </a>
+            <a
+              href="https://www.producthunt.com/products/b2bpainpoint?embed=true&utm_source=badge-featured&utm_medium=badge&utm_source=badge-b2bpainpoint"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center"
+            >
+              <img
+                src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1028181&theme=light&t=1760856399968"
+                alt="b2bPainPoint - Identify and solve real founder pain faster | Product Hunt"
+                width={250}
+                height={54}
+                className="h-[54px] w-[250px] max-w-full"
+              />
+            </a>
+            <a
+              href="https://fazier.com/launches/b2bpainpoint.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center"
+            >
+              <img
+                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark"
+                alt="Fazier badge"
+                width={120}
+                height={54}
+                className="h-[54px] w-[120px] max-w-full"
+              />
+            </a>
           </div>
         </div>
       </div>
