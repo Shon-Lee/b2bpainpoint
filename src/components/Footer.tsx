@@ -118,14 +118,30 @@ const Footer: React.FC = () => {
           <p className="text-gray-500 text-sm">
             © {year} b2bPainPoint. All rights reserved.
           </p>
-          <div className="text-gray-500 text-sm">
-            Built for founders who ship.{" "}
-            <button
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              className="text-[#3FA037] hover:underline"
+          <div className="flex flex-col md:flex-row items-center gap-4">
+            <div className="text-gray-500 text-sm text-center md:text-left">
+              Built for founders who ship.{" "}
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="text-[#3FA037] hover:underline"
+              >
+                Back to top
+              </button>
+            </div>
+            <a
+              href="https://twelve.tools"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center"
             >
-              Back to top
-            </button>
+              <img
+                src="https://twelve.tools/badge2-light.svg"
+                alt="Featured on Twelve Tools"
+                width={200}
+                height={54}
+                className="h-[54px] w-[200px] max-w-full"
+              />
+            </a>
           </div>
         </div>
       </div>
