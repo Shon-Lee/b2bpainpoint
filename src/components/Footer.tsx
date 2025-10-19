@@ -170,6 +170,20 @@ const Footer: React.FC = () => {
                 className="h-[54px] w-[120px] max-w-full"
               />
             </a>
+            <a
+              href="https://turbo0.com/item/b2bpainpoint"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center"
+            >
+              <img
+                src="https://img.turbo0.com/badge-listed-light.svg"
+                alt="Listed on Turbo0"
+                width={150}
+                height={54}
+                className="h-[54px] w-auto max-w-full"
+              />
+            </a>
           </div>
         </div>
       </div>
