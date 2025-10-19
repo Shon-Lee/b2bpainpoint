@@ -37,6 +37,8 @@ export const authOptions: NextAuthOptions = {
         url: "https://openidconnect.googleapis.com/v1/userinfo",
       },
       jwks_endpoint: "https://www.googleapis.com/oauth2/v3/certs",
+      // Allow linking Google OAuth to existing email/password accounts managed outside NextAuth.
+      allowDangerousEmailAccountLinking: true,
     }),
     EmailProvider({
       server: {
