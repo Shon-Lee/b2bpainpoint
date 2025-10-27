@@ -47,8 +47,8 @@ export default function PricingSection() {
     
     const planDetails = {
       premium1: {
-        name: 'Founder\'s Choice',
-        price: 69,
+        name: "Founder's Choice",
+        price: 39,
       },
       premium2: {
         name: 'Pro Air Max',
@@ -234,7 +234,7 @@ export default function PricingSection() {
         onLoad={() => setPaypalLoaded(true)}
       />
       
-      <div className="container mx-auto max-w-6xl px-6">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Heading card */}
         <div className="mb-14">
           <div className="relative rounded-3xl bg-[#E8E7D5] ring-1 ring-[#C1BEBC] shadow-[0_8px_30px_rgba(0,0,0,0.06)] px-6 py-10 md:px-12 md:py-12">
@@ -256,7 +256,7 @@ export default function PricingSection() {
         </div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
           {/* Pro Air Max (simple glass) */}
           <div className="md:col-span-1">
             <div className="relative h-full rounded-2xl overflow-hidden border border-white/30 shadow-2xl glass p-6 md:p-8">
@@ -276,7 +276,7 @@ export default function PricingSection() {
 
                 <div className="mt-6 mb-6 flex items-baseline gap-2">
                   <strong className="text-4xl font-bold text-white">$99</strong>
-                  <span className="text-white/70">one-time · lifetime</span>
+                  <span className="text-white/70">one-time payment, lifetime access</span>
                 </div>
 
                 <ul className="mt-4 space-y-2">
@@ -309,7 +309,7 @@ export default function PricingSection() {
                   ) : (
                     <button
                       onClick={() => handleBuyClick('premium2', '99.99')}
-                      className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-white bg-white/20 hover:bg-white/30 ring-1 ring-white/30 backdrop-blur-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white transition"
+                      className="inline-flex w-full items-center justify-center rounded-xl bg-white/20 px-5 py-2.5 text-white ring-1 ring-white/30 backdrop-blur-md transition hover:bg-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white sm:w-auto"
                     >
                       <span className="relative z-10">Get Pro Air Max</span>
                     </button>
@@ -341,8 +341,8 @@ export default function PricingSection() {
                   </p>
 
                   <div className="mt-6 mb-6 flex items-baseline gap-2">
-                    <strong className="text-4xl md:text-5xl font-extrabold text-[#001e2b]">$69</strong>
-                    <span className="text-[#001e2b]/80">one-time · lifetime</span>
+                    <strong className="text-4xl md:text-5xl font-extrabold text-[#001e2b]">$39</strong>
+                    <span className="text-[#001e2b]/80">one-time payment, lifetime access</span>
                   </div>
 
                   <div>
@@ -355,8 +355,8 @@ export default function PricingSection() {
                       </div>
                     ) : (
                       <button
-                        onClick={() => handleBuyClick('premium1', '69.99')}
-                        className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#007C3D] text-white hover:bg-[#3FA037] ring-1 ring-[#007C3D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3FA037] transition"
+                        onClick={() => handleBuyClick('premium1', '39.99')}
+                        className="inline-flex w-full items-center justify-center rounded-xl bg-[#007C3D] px-5 py-2.5 text-white ring-1 ring-[#007C3D] transition hover:bg-[#3FA037] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#3FA037] sm:w-auto"
                       >
                         Buy Now
                       </button>
@@ -402,7 +402,7 @@ export default function PricingSection() {
               <PayPalButtons
                 createOrder={(data, actions) => {
                   // Get the amount based on the plan
-                  const amount = selectedPlan === 'premium1' ? '69.99' : '99.99';
+                  const amount = selectedPlan === 'premium1' ? '39.99' : '99.99';
                   const customIdPayload = JSON.stringify({
                     userId: session?.user?.id ?? null,
                     planId: selectedPlan || undefined,

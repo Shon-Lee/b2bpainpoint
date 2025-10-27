@@ -69,7 +69,7 @@ export default async function handler(
       orderId: (orderId as string) || 'direct-upgrade',
       plan,
       planType: 'lifetime',
-      amount: plan === 'premium1' ? 69 : 99,
+      amount: plan === 'premium1' ? 39 : 99,
       date: new Date(),
       paypalEmail: (paypalEmail as string) || session.user.email || undefined
     };

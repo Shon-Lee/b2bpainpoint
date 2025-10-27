@@ -5,66 +5,61 @@ import { Button } from "@/components/ui/button";
 const HeroSection = () => {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   return (
-    <section className="relative min-h-[710px] flex items-center overflow-hidden">
-      {/* Main background */}
+    <section className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
       <div className="absolute inset-0 bg-[#3F3E42]" />
+      <div className="pointer-events-none absolute right-0 top-1/3 h-[600px] w-[600px] rounded-full bg-[#007C3D]/30 blur-[140px]" />
+      <div className="pointer-events-none absolute right-1/4 bottom-0 h-[400px] w-[400px] rounded-full bg-[#3FA037]/20 blur-[160px]" />
+      <div className="pointer-events-none absolute left-0 top-0 h-full w-1/2 bg-gradient-to-r from-[#2c2b2f] via-transparent to-transparent" />
 
-      {/* Blob highlights */}
-      <div className="absolute right-0 top-1/3 w-[600px] h-[600px] bg-[#007C3D]/30 blur-[140px] rounded-full pointer-events-none" />
-      <div className="absolute right-1/4 bottom-0 w-[400px] h-[400px] bg-[#3FA037]/20 blur-[160px] rounded-full pointer-events-none" />
-
-      {/* Subtle gradient behind text column */}
-      <div className="absolute left-0 top-0 w-1/2 h-full bg-gradient-to-r from-[#2c2b2f] via-transparent to-transparent pointer-events-none" />
-
-      <div className="relative max-w-7xl mx-auto px-6 w-full flex flex-col lg:flex-row items-center gap-16">
-        {/* Left Column */}
-        <div className="flex-1 text-white relative z-10">
-          <div className="inline-block mb-4 bg-[#C1BEBC] text-xs uppercase tracking-wide rounded-full px-3 py-1 text-[#3F3E42] shadow-sm shadow-[#007C3D]/20">
-            ⚡ Evidence-based founder toolkit
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col items-center gap-12 px-4 text-white sm:px-6 lg:flex-row lg:items-center lg:gap-16">
+        <div className="relative z-10 flex w-full flex-1 flex-col items-center text-center lg:items-start lg:text-left">
+          <div className="mb-5 inline-flex items-center rounded-full bg-[#C1BEBC] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#3F3E42] shadow-sm shadow-[#007C3D]/20">
+            Evidence-based founder toolkit
           </div>
-          <h1 className="text-5xl md:text-6xl font-extrabold leading-tight">
-            <span className="relative">
+          <h1 className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
+            <span className="relative inline-block">
               <span className="text-[#00A15C]">No more guessing</span>
-              {/* animated underline */}
-              <span className="absolute left-0 -bottom-1 w-full h-[3px] bg-[#00A15C] rounded-full animate-pulse" />
+              <span className="absolute left-0 -bottom-1 h-[3px] w-full rounded-full bg-[#00A15C] lg:animate-pulse" />
             </span>
             <br />
             what your users need
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-white/80 max-w-lg">
-            Get instant access to <strong>validated customer problems</strong>,
-            clear market-entry playbooks, and a private community of real founders —
-            so you can make confident product decisions and win your niche faster.
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
+            Get instant access to <strong>validated customer problems</strong>, clear market-entry playbooks, and a private community of real founders so you can make confident product decisions and win your niche faster.
           </p>
-          <div className="mt-8 flex gap-4">
+          <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-start">
             <Button
               asChild
-              className="bg-[#007C3D] hover:bg-[#3FA037] text-white font-medium px-6 py-3 rounded-md shadow-md shadow-[#007C3D]/30"
+              className="w-full rounded-md bg-[#007C3D] px-6 py-3 text-center font-medium text-white shadow-md shadow-[#007C3D]/30 hover:bg-[#3FA037] sm:w-auto"
             >
-              <Link href="/dashboard">YOU SHOULD SEE MY DEMO, NOW!</Link>
+              <Link href="/dashboard">See the demo</Link>
             </Button>
             <Button
               variant="outline"
               onClick={() => scrollToSection("features")}
-              className="border border-white/60 text-white hover:bg-white/10 shadow-sm"
+              className="w-full border border-white/60 text-white shadow-sm hover:bg-white/10 sm:w-auto"
             >
-              See Our Features
+              Explore the features
             </Button>
           </div>
+          <p className="mt-4 text-sm text-white/80 sm:text-base">
+            Lifetime access for{" "}
+            <span className="font-semibold text-[#3FA037]">$39</span> — priced so real builders can get premium research without the premium price tag.
+          </p>
         </div>
 
-        {/* Right Column */}
-        <div className="flex-1">
-          <div className="relative rounded-xl overflow-hidden shadow-2xl">
-            {/* your PNG goes here */}
+        <div className="relative w-full flex-1 max-w-xl sm:max-w-2xl lg:max-w-none">
+          <div className="relative overflow-hidden rounded-xl shadow-2xl">
             <img
               src="/hero.webp"
               alt="Platform preview screenshot"
-              className="w-full h-full object-cover"
+              className="h-full w-full object-cover"
             />
           </div>
         </div>

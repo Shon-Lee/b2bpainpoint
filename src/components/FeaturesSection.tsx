@@ -231,7 +231,7 @@ const FeaturesSection: React.FC = () => {
 
   return (
     <section className="relative bg-[#E8E7D5] text-[#001e2b] py-24">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-[115px] px-4 items-start">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 px-4 sm:px-6 md:grid-cols-2 lg:gap-[115px]">
         {/* Left: Feature Cards + spine */}
         <div className="flex flex-col gap-4">
           <div
@@ -289,28 +289,15 @@ const FeaturesSection: React.FC = () => {
                   aria-controls={`feature-panel-${idx}`}
                   id={`feature-tab-${idx}`}
                   tabIndex={0}
-                  className={`rounded-2xl transition-all focus:outline-none cursor-pointer ${
+                  className={`mx-auto flex w-full max-w-[530px] cursor-pointer flex-col justify-center rounded-2xl border-2 p-6 text-left transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3FA037] min-h-[220px] sm:min-h-[240px] sm:p-7 lg:min-h-[260px] lg:p-8 ${
                     isActive
-                      ? 'bg-white border-[#007C3D] text-[#001e2b] font-semibold'
-                      : 'bg-[#E8E7D5] border-transparent text-[#001e2b]'
+                      ? 'border-[#007C3D] bg-white font-semibold text-[#001e2b] shadow-lg shadow-[#007C3D]/10'
+                      : 'border-transparent bg-[#E8E7D5] text-[#001e2b]'
                   }`}
-                  style={{
-                    width: '100%',
-                    maxWidth: 530,
-                    minHeight: 240,
-                    padding: '1.5rem',
-                    margin: '0 auto',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    borderWidth: '2px',
-                    borderStyle: 'solid',
-                    boxSizing: 'border-box',
-                  }}
                 >
-                  <h3 className="text-2xl font-bold mb-2 text-[#007C3D]">{feature.title}</h3>
-                  <span className="block text-base mb-2 text-[#3F3E42] px-2 py-1 rounded">{feature.subtitle}</span>
-                  <span className="block text-lg">{feature.description}</span>
+                  <h3 className="mb-2 text-2xl font-bold text-[#007C3D]">{feature.title}</h3>
+                  <span className="mb-2 inline-block rounded px-2 py-1 text-base text-[#3F3E42]">{feature.subtitle}</span>
+                  <span className="block text-base lg:text-lg">{feature.description}</span>
                 </div>
               );
             })}
@@ -319,13 +306,13 @@ const FeaturesSection: React.FC = () => {
 
         {/* Right: sticky preview */}
         <div
-          className="md:sticky"
+          className="relative w-full md:sticky"
           style={{ top: `calc(50vh - ${HALF}px - ${topAdjustPx}px)` }}
         >
-          <div className="grid place-items-center">
+          <div className="grid w-full place-items-center">
             <div
-              className="bg-white rounded-3xl shadow-2xl border border-[#C1BEBC] overflow-hidden w-full max-w-[670px] aspect-square md:w-[670px] md:h-[670px] md:aspect-auto"
-              style={{ maxWidth: '90vw', maxHeight: '90vh' }}
+              className="aspect-[4/3] w-full max-w-lg overflow-hidden rounded-3xl border border-[#C1BEBC] bg-white shadow-2xl sm:max-w-xl sm:aspect-video md:max-w-[670px] md:aspect-auto"
+              style={{ maxWidth: '90vw', maxHeight: '80vh' }}
               aria-live="polite"
             >
               {!current ? null : current.type === 'video' ? (

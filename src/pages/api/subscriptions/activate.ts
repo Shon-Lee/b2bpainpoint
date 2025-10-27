@@ -74,7 +74,7 @@ export default async function handler(
     const purchaseResult = await db.collection('purchases').insertOne({
       userId,
       planId,
-      amount: planId === 'premium1' ? 69 : 99,
+      amount: planId === 'premium1' ? 39 : 99,
       orderId,
       paymentDetails: JSON.stringify(paymentDetails),
       createdAt: new Date()

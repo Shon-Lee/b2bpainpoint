@@ -70,7 +70,7 @@ function deriveAmount(planId?: 'premium1' | 'premium2', resource?: any): number 
   }
 
   if (planId === 'premium1') {
-    return 69;
+    return 39;
   }
   if (planId === 'premium2') {
     return 99;
@@ -148,7 +148,7 @@ async function upgradeUserRole({
     orderId: orderId ?? 'paypal-webhook',
     plan: planId,
     planType: 'lifetime',
-    amount: amount ?? (planId === 'premium1' ? 69 : 99),
+    amount: amount ?? (planId === 'premium1' ? 39 : 99),
     date: new Date(),
     paypalEmail,
   };
