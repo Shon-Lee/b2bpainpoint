@@ -94,7 +94,7 @@
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.0.1",
-    "vite": "^7.1.5"
+    "vite": "^7.1.11"
   },
   "description": "- [Demo](https://themewagon.github.io/saasland/)",
   "main": "eslint.config.js",
